@@ -1,0 +1,33 @@
+# Same library versions as bundled inside WestPipeline.exe 1.2.3 (Python 3.13).
+# Exceptions:
+#  - python-dotenv and google-auth-oauthlib carry no version marker in the
+#    bundle; pinned to the current releases instead.
+#  - cryptography 50 has no Intel-Mac wheels; Intel Macs get 48.0.1, the last
+#    release that has them (google-auth needs >= 38.0.3).
+customtkinter==6.0.0
+darkdetect==0.8.0
+pandas==2.3.3
+numpy==2.3.5
+openpyxl==3.1.5
+et-xmlfile==2.0.0
+xlrd==2.0.2
+gspread==6.2.1
+google-auth==2.56.3
+google-auth-oauthlib==1.6.0
+requests==2.32.5
+requests-oauthlib==2.0.0
+oauthlib==3.3.1
+urllib3==2.5.0
+certifi==2025.10.5
+charset-normalizer==3.4.4
+idna==3.11
+python-dateutil==2.9.0.post0
+pytz==2025.2
+six==1.17.0
+pillow==12.3.0
+cryptography==50.0.0; platform_machine == "arm64"
+cryptography==48.0.1; platform_machine != "arm64"
+pyasn1==0.6.4
+pyasn1-modules==0.4.2
+packaging==25.0
+python-dotenv==1.2.4

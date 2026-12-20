@@ -1,0 +1,340 @@
+{
+  "project_info": {
+    "name": "AWB Batch Processor",
+    "version": "2.0.0",
+    "description": "Automated system for searching, downloading (via NutCloud), and consolidating AWB unloading plans"
+  },
+  "active_side": "west",
+  "shared": {
+    "banned_keywords": [
+      "清关"
+    ],
+    "strong_phrase_bonus": 0.8,
+    "cipl_penalty": 0.4,
+    "opposite_penalty": 0.4,
+    "update_hint_boost": 0.2,
+    "sample_sheet_keywords": [
+      "示例",
+      "SAMPLE",
+      "EXAMPLE",
+      "模板",
+      "TEMPLATE"
+    ],
+    "ups_sheet_keywords": [
+      "UPS",
+      "快递",
+      "COURIER",
+      "EXPRESS"
+    ],
+    "rows_per_page": 35,
+    "max_pallets_per_page": 28,
+    "pod_template_path": "../POD 模版.xlsx"
+  },
+  "sides": {
+    "west": {
+      "label": "West",
+      "region_label": "加西 / CAL",
+      "variant": "B",
+      "accent": [
+        "#2563eb",
+        "#3b82f6"
+      ],
+      "accent_hover": [
+        "#1d4ed8",
+        "#2f6fe0"
+      ],
+      "accent_soft": [
+        "#e7efff",
+        "#1a2537"
+      ],
+      "output_dir": "./output/west",
+      "batch_input": "batch_input.west.txt",
+      "pod_destinations": [
+        "YVR2",
+        "YVR3",
+        "YVR4",
+        "YYC1",
+        "YYC4",
+        "YYC6",
+        "YEG1",
+        "YEG2",
+        "CA-YVR4",
+        "XCAB"
+      ],
+      "gsheet": {
+        "spreadsheet_id": "14Wqb_YfPaRG2BA4apjo2w6OpHzbhF_w3oLypcLGzmvs",
+        "worksheet_name": "Summary"
+      },
+      "include_timestamp": true,
+      "fc_only_upload": false,
+      "scoring": {
+        "chinese_keywords": [
+          "收货",
+          "派送",
+          "计划",
+          "清单",
+          "箱单明细",
+          "分货",
+          "明细"
+        ],
+        "english_keyword_pattern": "\\b(?:un)?load(?:ing)?\\b|\\bplans?\\b",
+        "strong_phrase_pattern": "un\\s*loading\\s+plan|卸货\\s*计划|派送\\s*计划|收货\\s*计划|拆柜\\s*计划|分货\\s*明细",
+        "hint_keywords": {
+          "加西": 0.2,
+          "批": 0.1,
+          "卡尔加里": 0.2,
+          "方向": 0.2
+        },
+        "update_hint_pattern": "\\bupdate[sd]?\\b|更新",
+        "opposite_markers": [
+          "加东",
+          "\\bTOR\\b",
+          "多伦多"
+        ],
+        "folder_nav_keywords": [
+          "加西",
+          "派送",
+          "计划",
+          "分货",
+          "清单",
+          "批",
+          "unloading",
+          "plan",
+          "update",
+          "west"
+        ]
+      },
+      "preferred_sheet_keywords": [
+        "加西",
+        "WEST",
+        "卡派",
+        "卡车",
+        "LTL",
+        "派送",
+        "清单",
+        "PLAN",
+        "UNLOADING"
+      ]
+    },
+    "east": {
+      "label": "East",
+      "region_label": "加东 / TOR",
+      "variant": "A",
+      "accent": [
+        "#0f766e",
+        "#0d9488"
+      ],
+      "accent_hover": [
+        "#115e59",
+        "#0f766e"
+      ],
+      "accent_soft": [
+        "#d9f0ee",
+        "#132d2a"
+      ],
+      "output_dir": "./output/east",
+      "batch_input": "batch_input.east.txt",
+      "pod_destinations": [
+        "YYZ1",
+        "YYZ3",
+        "YYZ4",
+        "YYZ7",
+        "YYZ9",
+        "YXU1",
+        "YOO1",
+        "YHM1",
+        "YGK1",
+        "XYY1",
+        "XYY4",
+        "YOW1",
+        "YOW3"
+      ],
+      "gsheet": {
+        "spreadsheet_id": "1b3rUL1xbV30A97vOtDVKK15TTR6vgc7bhrEQkD3qXLU",
+        "worksheet_name": "Summary"
+      },
+      "include_timestamp": false,
+      "fc_only_upload": true,
+      "scoring": {
+        "chinese_keywords": [
+          "收货",
+          "派送",
+          "计划",
+          "清单",
+          "箱单明细",
+          "分货",
+          "明细"
+        ],
+        "english_keyword_pattern": "\\b(?:un)?load(?:ing)?\\b|\\bplans?\\b|\\bcargo\\s+distribution\\b|\\bdistribution\\b",
+        "strong_phrase_pattern": "un\\s*loading\\s+plan|load\\s+plan|cargo\\s+distribution|卸货\\s*计划|派送\\s*计划|收货\\s*计划|拆柜\\s*计划|分货\\s*明细",
+        "hint_keywords": {
+          "加东": 0.2,
+          "多伦多": 0.2,
+          "TOR": 0.1,
+          "piece": 0.2,
+          "批": 0.1,
+          "方向": 0.2
+        },
+        "update_hint_pattern": "\\bupdate[sd]?\\b|更新",
+        "opposite_markers": [
+          "加西",
+          "\\bCAL\\b",
+          "卡尔加里"
+        ],
+        "folder_nav_keywords": [
+          "加东",
+          "派送",
+          "计划",
+          "分货",
+          "清单",
+          "批",
+          "unloading",
+          "plan",
+          "load",
+          "update",
+          "east",
+          "tor",
+          "distribution"
+        ]
+      },
+      "preferred_sheet_keywords": [
+        "加东",
+        "EAST",
+        "TOR",
+        "卡派",
+        "卡车",
+        "LTL",
+        "派送计划",
+        "派送",
+        "清单",
+        "PLAN",
+        "UNLOADING"
+      ]
+    }
+  },
+  "gsheet": {
+    "credentials_path": "config/google_credentials.json"
+  },
+  "paths": {
+    "input_directory": "./data/input",
+    "output_directory": "./output",
+    "log_directory": "./logs"
+  },
+  "file_patterns": {
+    "excel_extensions": [
+      ".xlsx",
+      ".xls"
+    ],
+    "archive_extensions": [
+      ".zip"
+    ]
+  },
+  "delivery_methods": {
+    "exclude_keywords": [
+      "UPS",
+      "快递",
+      "COURIER",
+      "EXPRESS"
+    ]
+  },
+  "excel_columns": {
+    "FBA_ID": [
+      "FBA NO.",
+      "FBA号",
+      "FBA",
+      "FBA ID",
+      "SHIPMENT ID",
+      "SHIPMENTID",
+      "FBA#",
+      "扩展单号",
+      "AMAZON REFERENCE ID*",
+      "Amazon reference ID"
+    ],
+    "PO_NUMBER": [
+      "PO#",
+      "PO",
+      "REFERENCE ID",
+      "PO NUMBER",
+      "REF.NO.",
+      "REF NO.",
+      "FBA内部编码",
+      "内部编码"
+    ],
+    "BOX_COUNT": [
+      "箱数/件数",
+      "件数*",
+      "件数",
+      "箱数",
+      "总箱数",
+      "PCS",
+      "CTNS",
+      "QUANTITY",
+      "CARTON COUNT",
+      "CARTONS",
+      "CARTON"
+    ],
+    "WEIGHT_KG": [
+      "重量",
+      "实际重量",
+      "实际重量(KG)",
+      "总重量（实重）",
+      "总重量",
+      "WEIGHT",
+      "WEIGHT (KG)",
+      "GW",
+      "G.W.",
+      "G.W",
+      "KGS"
+    ],
+    "DESTINATION_FC": [
+      "派送目的地",
+      "仓库代码",
+      "目的仓代码",
+      "亚马逊仓库代码",
+      "AMAZON",
+      "亚马逊",
+      "DESTINATION",
+      "FC",
+      "FBA CODE",
+      "WAREHOUSE",
+      "ADDRESS",
+      "地址类别",
+      "收件地址",
+      "派送地址",
+      "收件人邮编*"
+    ],
+    "MISCELLANEOUS_NOTES": [
+      "备注",
+      "特殊指令/备注",
+      "箱唛标签说明",
+      "CCN#"
+    ],
+    "DELIVERY_METHOD": [
+      "派送方式",
+      "METHOD",
+      "SERVICE",
+      "服务类型",
+      "派送渠道"
+    ]
+  },
+  "target_destinations": "ALL",
+  "ups_record": {
+    "template_path": "../UPS 模板.xlsx"
+  },
+  "processing": {
+    "skip_empty_po": false,
+    "validate_totals": true,
+    "generate_summary": true,
+    "export_format": "xlsx",
+    "output_columns": [
+      "SOURCE_FILE",
+      "FBA_ID",
+      "PO_NUMBER",
+      "BOX_COUNT",
+      "WEIGHT_KG",
+      "DESTINATION_FC",
+      "MISCELLANEOUS_NOTES",
+      "DELIVERY_METHOD"
+    ]
+  }
+}
